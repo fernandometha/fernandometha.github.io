@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>อินโฟกราฟิกสรุปบทเรียน: ยุคของข้อมูลสารสนเทศและวิทยาการข้อมูล (ม.5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #0b132b;
+      --navy-900: #121d38;
+      --navy-800: #1c2c52;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --indigo-600: #4f46e5;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-poster: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --font-display: "Prompt", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --font-body: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .poster {
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-poster);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.28), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(79, 70, 229, 0.28), transparent 48%),
+                  linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 40px 24px 36px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-teal {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+
+    .pill-slate {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-en {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(14px, 2.2vw, 18px);
+      font-weight: 500;
+      color: #99f6e4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-desc {
+      margin: 0 0 28px;
+      max-width: 720px;
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .stat-box:nth-child(2) .stat-num {
+      color: #fcd34d;
+    }
+
+    .stat-box:nth-child(3) .stat-num {
+      color: #a5b4fc;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+
+    .stat-label strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 36px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+    }
+
+    .section-teal-tint {
+      background: linear-gradient(180deg, var(--teal-50) 0%, #ffffff 100%);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .sec-num {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--navy-900);
+      color: #5eead4;
+    }
+
+    .sec-num.teal {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .sec-num.indigo {
+      background: var(--indigo-600);
+      color: #ffffff;
+    }
+
+    .sec-num.amber {
+      background: var(--amber-600);
+      color: #ffffff;
+    }
+
+    .section-kicker {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* ================= CONCEPT & K-P-A ================= */
+    .concept-box {
+      background: linear-gradient(135deg, var(--indigo-50) 0%, var(--teal-50) 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--teal-600);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .concept-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .concept-box p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .kpa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .kpa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpa-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kpa-letter {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .kpa-k .kpa-letter { background: var(--indigo-100); color: var(--indigo-600); }
+    .kpa-p .kpa-letter { background: var(--teal-100); color: var(--teal-700); }
+    .kpa-a .kpa-letter { background: var(--amber-100); color: var(--amber-600); }
+
+    .kpa-k { border-top: 4px solid var(--indigo-600); }
+    .kpa-p { border-top: 4px solid var(--teal-600); }
+    .kpa-a { border-top: 4px solid var(--amber-500); }
+
+    .kpa-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .kpa-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpa-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= SECTION 1: INFORMATION AGE ================= */
+    .era-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .era-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: relative;
+    }
+
+    .era-card.active {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-color: var(--teal-500);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .era-step {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .era-card.active .era-step {
+      color: #5eead4;
+    }
+
+    .era-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .era-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .era-card.active .era-desc {
+      color: #cbd5e1;
+    }
+
+    .info-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .data-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .data-chip svg {
+      color: var(--teal-600);
+      flex-shrink: 0;
+    }
+
+    .value-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .value-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-100);
+      color: var(--teal-700);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= SECTION 2: DATA SCIENCE ================= */
+    .ds-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 740px) {
+      .ds-layout {
+        grid-template-columns: 310px 1fr;
+      }
+    }
+
+    .venn-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .venn-box svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .venn-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-icon.cs { background: var(--indigo-100); color: var(--indigo-600); }
+    .pillar-icon.math { background: var(--teal-100); color: var(--teal-700); }
+    .pillar-icon.domain { background: var(--amber-100); color: var(--amber-600); }
+
+    .pillar-card h3 {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    /* 4 Levels of Analytics */
+    .levels-wrap {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+    }
+
+    .levels-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .levels-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .levels-head span {
+      font-size: 12.5px;
+      color: #99f6e4;
+      font-weight: 600;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .level-step {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .level-step.l1 { border-bottom: 4px solid #38bdf8; }
+    .level-step.l2 { border-bottom: 4px solid #2dd4bf; }
+    .level-step.l3 { border-bottom: 4px solid #fbbf24; }
+    .level-step.l4 { border-bottom: 4px solid #f472b6; background: rgba(255, 255, 255, 0.13); }
+
+    .level-badge {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    .level-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .level-q {
+      font-size: 13.5px;
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    .level-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .level-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .l1 .level-bar span { width: 25%; background: #38bdf8; }
+    .l2 .level-bar span { width: 50%; background: #2dd4bf; }
+    .l3 .level-bar span { width: 75%; background: #fbbf24; }
+    .l4 .level-bar span { width: 100%; background: #f472b6; }
+
+    /* ================= SECTION 3: DATA SCIENCE PROCESS ================= */
+    .process-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .process-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-600), var(--teal-700));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .process-item:nth-child(2) .process-badge { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .process-item:nth-child(3) .process-badge { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+    .process-item:nth-child(4) .process-badge { background: linear-gradient(135deg, #d97706, #b45309); }
+    .process-item:nth-child(5) .process-badge { background: linear-gradient(135deg, #e11d48, #be123c); }
+
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .process-en {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .process-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .pdpa-alert {
+      background: var(--rose-50);
+      border: 1px solid #fecdd3;
+      border-left: 5px solid var(--rose-600);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pdpa-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--rose-100);
+      color: var(--rose-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pdpa-alert h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #9f1239;
+    }
+
+    .pdpa-alert p {
+      margin: 0;
+      font-size: 14px;
+      color: #881337;
+    }
+
+    /* ================= SECTION 4: DESIGN THINKING ================= */
+    .dt-intro {
+      margin: -8px 0 20px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .dt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .dt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dt-step-num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo-600);
+      background: var(--indigo-50);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .dt-card svg {
+      color: var(--indigo-600);
+    }
+
+    .dt-en {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .dt-th {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-700);
+    }
+
+    .dt-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .case-study {
+      background: linear-gradient(135deg, var(--amber-50) 0%, #ffffff 100%);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--amber-500);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .case-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--amber-100);
+      color: var(--amber-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .case-study h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .case-study p {
+      margin: 0;
+      font-size: 14px;
+      color: #78350f;
+    }
+
+    /* ================= HOOK QUESTION ================= */
+    .hook-section {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 36px 24px;
+      position: relative;
+    }
+
+    .hook-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fcd34d;
+      margin-bottom: 14px;
+    }
+
+    .hook-quote {
+      margin: 0 0 22px;
+      padding: 0 0 0 20px;
+      border-left: 4px solid var(--amber-500);
+      font-family: var(--font-display);
+      font-size: clamp(17px, 2.6vw, 21px);
+      font-weight: 600;
+      line-height: 1.55;
+      color: #ffffff;
+    }
+
+    .hook-guide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .hook-tip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .hook-tip strong {
+      color: #5eead4;
+      display: block;
+      margin-bottom: 2px;
+      font-family: var(--font-display);
+    }
+
+    /* ================= REFERENCES ================= */
+    .refs {
+      background: var(--surface-alt);
+      padding: 28px 24px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .refs h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ref-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .ref-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--navy-900);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ref-item a {
+      color: var(--teal-700);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .ref-item a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .poster-wrap {
+        padding: 28px 20px;
+      }
+      .hero {
+        padding: 48px 40px 42px;
+      }
+      .section {
+        padding: 42px 40px;
+      }
+      .hook-section {
+        padding: 40px 40px;
+      }
+      .refs {
+        padding: 32px 40px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-wrap">
+    <article class="poster">
+      <!-- ==================== HERO ==================== -->
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-badges">
+            <span class="pill pill-teal">รายวิชาวิทยาการคำนวณ • มัธยมศึกษาปีที่ 5</span>
+            <span class="pill pill-slate">มาตรฐาน ว 4.2 • ตัวชี้วัด ม.5/1</span>
+          </div>
+          <h1>ยุคของข้อมูลสารสนเทศ<br>และวิทยาการข้อมูล</h1>
+          <p class="hero-en">Information Age &amp; Data Science Infographic</p>
+          <p class="hero-desc">
+            สรุปองค์ความรู้ครบถ้วนตั้งแต่พื้นฐานยุคข้อมูลสารสนเทศ องค์ประกอบและระดับการวิเคราะห์ของวิทยาการข้อมูล
+            กระบวนการวิทยาการข้อมูล 5 ขั้นตอน การคิดเชิงออกแบบ ไปจนถึงจริยธรรมและความปลอดภัยของข้อมูล
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">3</div>
+              <div class="stat-label">
+                <strong>องค์ความรู้หลัก</strong>
+                ผสานวิทยาการคอมพิวเตอร์ สถิติ และความรู้เฉพาะด้าน
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">5</div>
+              <div class="stat-label">
+                <strong>ขั้นตอนวิทยาการข้อมูล</strong>
+                เปลี่ยนข้อมูลดิบสู่ข้อมูลเชิงลึกอย่างเป็นระบบ
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">5</div>
+              <div class="stat-label">
+                <strong>ขั้นตอน Design Thinking</strong>
+                แก้ปัญหาและสร้างนวัตกรรมโดยยึดผู้ใช้เป็นศูนย์กลาง
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== CONCEPT & K-P-A ==================== -->
+      <section class="section section-alt" aria-labelledby="sec-kpa">
+        <div class="section-header">
+          <div class="sec-num">00</div>
+          <div>
+            <div class="section-kicker">Learning Overview &amp; Objectives</div>
+            <h2 class="section-title" id="sec-kpa">สาระสำคัญและจุดประสงค์การเรียนรู้ (K-P-A)</h2>
+          </div>
+        </div>
+
+        <div class="concept-box">
+          <div class="concept-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            สาระสำคัญ / ความคิดรวบยอด
+          </div>
+          <p>
+            ใน<strong>ยุคของข้อมูลสารสนเทศ</strong>ที่ข้อมูลเกิดขึ้นอย่างมหาศาลและรวดเร็ว <strong>วิทยาการข้อมูล (Data Science)</strong> จึงมีบทบาทสำคัญในการเปลี่ยนข้อมูลดิบให้กลายเป็นองค์ความรู้ที่มีคุณค่า เพื่อนำไปใช้ตัดสินใจ แก้ปัญหา และเพิ่มมูลค่าให้กับผลิตภัณฑ์หรือบริการในชีวิตจริง โดยอาศัย<strong>กระบวนการวิทยาการข้อมูล</strong>อย่างเป็นขั้นตอน ควบคู่กับ<strong>การคิดเชิงออกแบบ (Design Thinking)</strong> เพื่อเข้าใจปัญหาและความต้องการของผู้ใช้อย่างลึกซึ้ง นำไปสู่การสร้างสรรค์แนวทางแก้ปัญหาที่ตอบโจทย์ รู้เท่าทัน และอยู่บนพื้นฐานของจริยธรรม
+          </p>
+        </div>
+
+        <div class="kpa-grid">
+          <div class="kpa-card kpa-k">
+            <div class="kpa-top">
+              <div class="kpa-letter">K</div>
+              <div>
+                <div class="kpa-title">ด้านความรู้</div>
+                <div class="kpa-sub">Knowledge</div>
+              </div>
+            </div>
+            <p>
+              อธิบายความหมาย ความสำคัญของยุคข้อมูลสารสนเทศ วิทยาการข้อมูล ขั้นตอนของกระบวนการวิทยาการข้อมูล และหลักการคิดเชิงออกแบบสำหรับวิทยาการข้อมูลได้
+            </p>
+          </div>
+
+          <div class="kpa-card kpa-p">
+            <div class="kpa-top">
+              <div class="kpa-letter">P</div>
+              <div>
+                <div class="kpa-title">ด้านทักษะและกระบวนการ</div>
+                <div class="kpa-sub">Process</div>
+              </div>
+            </div>
+            <p>
+              ประยุกต์ใช้กระบวนการวิทยาการข้อมูลร่วมกับการคิดเชิงออกแบบ เพื่อวิเคราะห์ปัญหาและออกแบบแนวทางการนำข้อมูลมาใช้แก้ปัญหาหรือเพิ่มมูลค่าในชีวิตจริงได้อย่างเป็นระบบ
+            </p>
+          </div>
+
+          <div class="kpa-card kpa-a">
+            <div class="kpa-top">
+              <div class="kpa-letter">A</div>
+              <div>
+                <div class="kpa-title">ด้านคุณลักษณะและเจตคติ</div>
+                <div class="kpa-sub">Attitude</div>
+              </div>
+            </div>
+            <p>
+              เห็นคุณค่าของข้อมูลสารสนเทศ มีความใฝ่เรียนรู้ และตระหนักถึงการใช้ข้อมูลอย่างสร้างสรรค์ รู้เท่าทัน และมีจริยธรรม
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 1: INFORMATION AGE ==================== -->
+      <section class="section" aria-labelledby="sec-1">
+        <div class="section-header">
+          <div class="sec-num teal">01</div>
+          <div>
+            <div class="section-kicker">Information Age</div>
+            <h2 class="section-title" id="sec-1">ยุคของข้อมูลสารสนเทศ</h2>
+          </div>
+        </div>
+
+        <div class="era-flow">
+          <div class="era-card">
+            <div class="era-step">ยุคที่ 1</div>
+            <div class="era-name">ยุคกสิกรรม</div>
+            <p class="era-desc">พึ่งพาแรงงานมนุษย์ ธรรมชาติ และทรัพยากรทางการเกษตรเป็นหลัก</p>
+          </div>
+          <div class="era-card">
+            <div class="era-step">ยุคที่ 2</div>
+            <div class="era-name">ยุคอุตสาหกรรม</div>
+            <p class="era-desc">เปลี่ยนผ่านสู่เครื่องจักร โรงงาน และระบบการผลิตขนาดใหญ่</p>
+          </div>
+          <div class="era-card active">
+            <div class="era-step">ยุคปัจจุบัน</div>
+            <div class="era-name">ยุคข้อมูลสารสนเทศ</div>
+            <p class="era-desc">เทคโนโลยีดิจิทัล อินเทอร์เน็ต อุปกรณ์อัจฉริยะ และแพลตฟอร์มออนไลน์สร้างและเก็บข้อมูลอัตโนมัติในปริมาณมหาศาล</p>
+          </div>
+        </div>
+
+        <div class="info-split">
+          <div class="mini-panel">
+            <h3>รูปแบบข้อมูลที่เกิดขึ้นในชีวิตประจำวัน</h3>
+            <div class="chip-grid">
+              <div class="data-chip">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                ข้อความ (Text)
+              </div>
+              <div class="data-chip">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                ภาพ (Image)
+              </div>
+              <div class="data-chip">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                เสียง (Audio)
+              </div>
+              <div class="data-chip">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                วิดีโอ (Video)
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-panel">
+            <h3>คุณค่าเมื่อนำข้อมูลมาจัดการและวิเคราะห์อย่างเหมาะสม</h3>
+            <ul class="value-list">
+              <li>
+                <span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <strong>ช่วยลดความเสี่ยง</strong> ในการดำเนินงานและการวางแผน
+              </li>
+              <li>
+                <span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <strong>สนับสนุนการตัดสินใจ</strong> บนพื้นฐานของหลักฐานและข้อเท็จจริง
+              </li>
+              <li>
+                <span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <strong>เพิ่มมูลค่า</strong> ให้กับผลิตภัณฑ์หรือบริการได้อย่างมีประสิทธิภาพ
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: DATA SCIENCE ==================== -->
+      <section class="section section-alt" aria-labelledby="sec-2">
+        <div class="section-header">
+          <div class="sec-num indigo">02</div>
+          <div>
+            <div class="section-kicker">Data Science</div>
+            <h2 class="section-title" id="sec-2">วิทยาการข้อมูลและ 4 ระดับการวิเคราะห์</h2>
+          </div>
+        </div>
+
+        <div class="ds-layout">
+          <div class="venn-box">
+            <svg viewBox="0 0 300 265" role="img" aria-label="แผนภาพเวนน์แสดงองค์ความรู้ 3 ด้านของวิทยาการข้อมูล ได้แก่ วิทยาการคอมพิวเตอร์ คณิตศาสตร์และสถิติ และความรู้เฉพาะด้าน บรรจบกันที่ข้อมูลเชิงลึก">
+              <!-- Top Circle: Computer Science -->
+              <circle cx="150" cy="92" r="72" fill="#4f46e5" fill-opacity="0.18" stroke="#4f46e5" stroke-width="2.5"/>
+              <!-- Bottom Left Circle: Math & Statistics -->
+              <circle cx="102" cy="172" r="72" fill="#0d9488" fill-opacity="0.2" stroke="#0d9488" stroke-width="2.5"/>
+              <!-- Bottom Right Circle: Domain Expertise -->
+              <circle cx="198" cy="172" r="72" fill="#d97706" fill-opacity="0.2" stroke="#d97706" stroke-width="2.5"/>
+              <!-- Center Highlight -->
+              <circle cx="150" cy="145" r="34" fill="#0f172a"/>
+
+              <text x="150" y="64" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#312e81">วิทยาการ</text>
+              <text x="150" y="80" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#312e81">คอมพิวเตอร์</text>
+
+              <text x="80" y="182" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#115e59">คณิตศาสตร์</text>
+              <text x="80" y="198" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#115e59">และสถิติ</text>
+
+              <text x="220" y="182" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">ความรู้เฉพาะด้าน</text>
+              <text x="220" y="198" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">หรือธุรกิจ</text>
+
+              <text x="150" y="142" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">Insight</text>
+              <text x="150" y="157" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">ข้อมูลเชิงลึก</text>
+            </svg>
+            <div class="venn-caption">ศาสตร์สหสาขาวิชาเพื่อสกัดข้อมูลเชิงลึก (Insight)</div>
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-card">
+              <div class="pillar-icon cs">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <h3>วิทยาการคอมพิวเตอร์ (Computer Science)</h3>
+                <p>การเขียนโปรแกรม การจัดการฐานข้อมูล และการใช้เทคโนโลยีปัญญาประดิษฐ์เพื่อประมวลผลข้อมูลขนาดใหญ่</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon math">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div>
+                <h3>คณิตศาสตร์และสถิติ (Mathematics &amp; Statistics)</h3>
+                <p>การสร้างแบบจำลองและวิเคราะห์ความสัมพันธ์ของข้อมูลอย่างเป็นระบบ</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon domain">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div>
+                <h3>ความรู้เฉพาะด้านหรือธุรกิจ (Domain Expertise)</h3>
+                <p>ความเข้าใจบริบทของปัญหา เพื่อตีความผลลัพธ์และนำไปประยุกต์ใช้ให้เกิดคุณค่าได้จริง</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="levels-wrap">
+          <div class="levels-head">
+            <h3>4 ระดับการวิเคราะห์ข้อมูลในงานวิทยาการข้อมูล</h3>
+            <span>ระดับความซับซ้อนและคุณค่าที่เพิ่มขึ้น →</span>
+          </div>
+          <div class="levels-grid">
+            <div class="level-step l1">
+              <div class="level-badge">ระดับที่ 1 • Descriptive</div>
+              <div class="level-name">เชิงพรรณนา</div>
+              <div class="level-q">เกิดอะไรขึ้น?</div>
+              <div class="level-bar"><span></span></div>
+            </div>
+            <div class="level-step l2">
+              <div class="level-badge">ระดับที่ 2 • Diagnostic</div>
+              <div class="level-name">เชิงวินิจฉัย</div>
+              <div class="level-q">ทำไมจึงเกิดขึ้น?</div>
+              <div class="level-bar"><span></span></div>
+            </div>
+            <div class="level-step l3">
+              <div class="level-badge">ระดับที่ 3 • Predictive</div>
+              <div class="level-name">เชิงพยากรณ์</div>
+              <div class="level-q">จะเกิดอะไรขึ้นต่อไป?</div>
+              <div class="level-bar"><span></span></div>
+            </div>
+            <div class="level-step l4">
+              <div class="level-badge">ระดับที่ 4 • Prescriptive</div>
+              <div class="level-name">เชิงแนะนำ</div>
+              <div class="level-q">ควรดำเนินการอย่างไร?</div>
+              <div class="level-bar"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: DATA SCIENCE PROCESS ==================== -->
+      <section class="section section-teal-tint" aria-labelledby="sec-3">
+        <div class="section-header">
+          <div class="sec-num teal">03</div>
+          <div>
+            <div class="section-kicker">Data Science Process • แนวทาง สสวท.</div>
+            <h2 class="section-title" id="sec-3">กระบวนการวิทยาการข้อมูล 5 ขั้นตอน</h2>
+          </div>
+        </div>
+
+        <div class="process-list">
+          <div class="process-item">
+            <div class="process-badge">1</div>
+            <div>
+              <h3 class="process-title">การตั้งคำถาม <span class="process-en">Ask</span></h3>
+              <p>กำหนดปัญหาหรือคำถามที่ต้องการคำตอบให้ชัดเจนและตรงประเด็น</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-badge">2</div>
+            <div>
+              <h3 class="process-title">การเก็บรวบรวมข้อมูล <span class="process-en">Collect</span></h3>
+              <p>รวบรวมข้อมูลที่เกี่ยวข้องจากแหล่งข้อมูลที่เชื่อถือได้ พร้อมตรวจสอบและทำความสะอาดข้อมูลให้พร้อมใช้งาน</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-badge">3</div>
+            <div>
+              <h3 class="process-title">การสำรวจข้อมูล <span class="process-en">Explore</span></h3>
+              <p>ศึกษาภาพรวม รูปแบบ ความสัมพันธ์ และตรวจหาความผิดปกติของชุดข้อมูลเบื้องต้น</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-badge">4</div>
+            <div>
+              <h3 class="process-title">การวิเคราะห์ข้อมูล <span class="process-en">Analyze</span></h3>
+              <p>ประมวลผลข้อมูลด้วยหลักสถิติหรือแบบจำลอง เพื่อค้นหาคำตอบและข้อมูลเชิงลึก</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-badge">5</div>
+            <div>
+              <h3 class="process-title">การสื่อสารและทำผลลัพธ์ให้เป็นภาพ <span class="process-en">Communicate &amp; Visualize</span></h3>
+              <p>สรุปและนำเสนอผลลัพธ์ผ่านกราฟ แผนภูมิ หรือแดชบอร์ดให้ผู้เกี่ยวข้องเข้าใจง่ายและนำไปตัดสินใจได้จริง</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdpa-alert">
+          <div class="pdpa-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <h3>จริยธรรมและความปลอดภัยของข้อมูล (PDPA)</h3>
+            <p>
+              ในทุกขั้นตอนของการทำงานกับข้อมูล ผู้ใช้งานต้องตระหนักถึงความถูกต้องของแหล่งที่มา การกำกับดูแลข้อมูล และปฏิบัติตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA) เพื่อป้องกันการละเมิดสิทธิส่วนบุคคล
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: DESIGN THINKING ==================== -->
+      <section class="section" aria-labelledby="sec-4">
+        <div class="section-header">
+          <div class="sec-num amber">04</div>
+          <div>
+            <div class="section-kicker">Design Thinking for Data Science</div>
+            <h2 class="section-title" id="sec-4">การคิดเชิงออกแบบสำหรับวิทยาการข้อมูล</h2>
+          </div>
+        </div>
+
+        <p class="dt-intro">
+          กระบวนการแก้ปัญหาและสร้างสรรค์นวัตกรรมที่ยึด <strong>ผู้ใช้งานเป็นศูนย์กลาง (User-centered)</strong> ประกอบด้วย 5 ขั้นตอนหลัก เพื่อช่วยให้การตั้งคำถามและการเลือกใช้ข้อมูลตอบโจทย์มนุษย์ได้ตรงจุด
+        </p>
+
+        <div class="dt-grid">
+          <div class="dt-card">
+            <div class="dt-head">
+              <span class="dt-step-num">ขั้นที่ 1</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="dt-en">Empathize</div>
+            <div class="dt-th">ทำความเข้าใจกลุ่มเป้าหมาย</div>
+            <p>สังเกตและพูดคุยเพื่อเข้าใจปัญหาและความต้องการที่แท้จริงของผู้ใช้</p>
+          </div>
+
+          <div class="dt-card">
+            <div class="dt-head">
+              <span class="dt-step-num">ขั้นที่ 2</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div class="dt-en">Define</div>
+            <div class="dt-th">ระบุปัญหาให้ชัดเจน</div>
+            <p>วิเคราะห์ข้อมูลที่ได้เพื่อสรุปประเด็นปัญหาหลักที่ต้องแก้ไข</p>
+          </div>
+
+          <div class="dt-card">
+            <div class="dt-head">
+              <span class="dt-step-num">ขั้นที่ 3</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="dt-en">Ideate</div>
+            <div class="dt-th">ระดมความคิด</div>
+            <p>คิดหาแนวทางแก้ปัญหาใหม่ ๆ อย่างสร้างสรรค์และเปิดกว้าง</p>
+          </div>
+
+          <div class="dt-card">
+            <div class="dt-head">
+              <span class="dt-step-num">ขั้นที่ 4</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div class="dt-en">Prototype</div>
+            <div class="dt-th">สร้างต้นแบบ</div>
+            <p>จำลองแนวคิดออกมาเป็นชิ้นงานหรือแบบจำลองเบื้องต้น</p>
+          </div>
+
+          <div class="dt-card">
+            <div class="dt-head">
+              <span class="dt-step-num">ขั้นที่ 5</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="dt-en">Test</div>
+            <div class="dt-th">ทดสอบ</div>
+            <p>นำต้นแบบไปทดลองกับผู้ใช้จริงเพื่อเก็บข้อมูลป้อนกลับและนำมาปรับปรุงซ้ำ</p>
+          </div>
+        </div>
+
+        <div class="case-study">
+          <div class="case-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <div>
+            <h3>การบูรณาการร่วมกัน: กรณีศึกษา Airbnb</h3>
+            <p>
+              การนำ Design Thinking มาใช้คู่กับวิทยาการข้อมูลช่วยให้การตั้งคำถามตอบโจทย์มนุษย์ได้ตรงจุดมากขึ้น เช่น กรณีศึกษาของ <strong>Airbnb</strong> ที่ไม่ได้ดูเพียงข้อมูลการใช้งานหลังบ้าน แต่ลงพื้นที่พูดคุยกับผู้ใช้จนพบปัญหาว่า <strong>"ภาพที่พักไม่สวยงาม"</strong> เมื่อแก้ไขได้ตรงจุดจึงสามารถเพิ่มรายได้และเติบโตอย่างก้าวกระโดด
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK QUESTION ==================== -->
+      <section class="hook-section" aria-labelledby="sec-hook">
+        <div class="hook-badge" id="sec-hook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          คำถามนำกระตุ้นการเรียนรู้ (Hook Question) • เปิดคาบเรียน 5–10 นาที
+        </div>
+        <blockquote class="hook-quote">
+          “เวลาเราเปิดแอปพลิเคชันอย่าง TikTok, YouTube หรือแอปสั่งอาหาร ทำไมระบบถึงรู้ใจและแนะนำคลิปหรือร้านอาหารที่เราอยากดูอยากกินได้แทบทุกครั้ง? คิดว่าเบื้องหลังสิ่งนี้ใช้ข้อมูลอะไรของเราบ้าง และหากนักเรียนต้องนำข้อมูลที่มีอยู่ในโรงเรียนมาพัฒนาบริการหรือแก้ปัญหาให้เพื่อน ๆ นักเรียนจะเริ่มต้นเก็บข้อมูลอะไรเป็นอันดับแรก?”
+        </blockquote>
+        <div class="hook-guide">
+          <div class="hook-tip">
+            <strong>เชื่อมโยงด้าน K</strong>
+            ดึงประสบการณ์ใกล้ตัวเข้าสู่ความหมายของยุคข้อมูลสารสนเทศและวิทยาการข้อมูล
+          </div>
+          <div class="hook-tip">
+            <strong>เชื่อมโยงด้าน P</strong>
+            กระตุ้นให้ฝึกตั้งโจทย์จากมุมมองผู้ใช้ตามหลัก Design Thinking
+          </div>
+          <div class="hook-tip">
+            <strong>เชื่อมโยงด้าน A</strong>
+            ต่อยอดชวนคิดเรื่องขอบเขตความเป็นส่วนตัวของข้อมูลที่แอปพลิเคชันเก็บไป
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== REFERENCES ==================== -->
+      <footer class="refs" aria-labelledby="sec-refs">
+        <h2 id="sec-refs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          แหล่งข้อมูลอ้างอิง
+        </h2>
+        <ol class="ref-list">
+          <li class="ref-item">
+            <span class="ref-num">1</span>
+            <div>
+              <strong>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) – คลังความรู้ SciMath:</strong>
+              คำศัพท์และนิยาม "กระบวนการวิทยาการข้อมูล (Data Science Process)"<br>
+              <a href="https://www.scimath.org/escivocab-computing-science/item/18044-data-science-process" target="_blank" rel="noopener">https://www.scimath.org/escivocab-computing-science/item/18044-data-science-process</a>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">2</span>
+            <div>
+              <strong>โครงการสอนออนไลน์ Project 14 (สสวท.):</strong>
+              วีดิทัศน์ประกอบหนังสือเรียนวิชาเทคโนโลยี (วิทยาการคำนวณ) ม.5 บทที่ 1 เรื่อง กระบวนการทางวิทยาการข้อมูล<br>
+              <a href="https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-002/" target="_blank" rel="noopener">https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-002/</a>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">3</span>
+            <div>
+              <strong>Amazon Web Services (AWS):</strong>
+              บทความ "วิทยาศาสตร์ข้อมูลคืออะไร" (ความหมาย ความสำคัญ และกระบวนการวิเคราะห์ข้อมูล)<br>
+              <a href="https://aws.amazon.com/th/what-is/data-science/" target="_blank" rel="noopener">https://aws.amazon.com/th/what-is/data-science/</a>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">4</span>
+            <div>
+              <strong>SCB TechX:</strong>
+              บทความ "Data Science คืออะไร สายงานนี้ต้องทำอะไรบ้าง?" (ระดับการวิเคราะห์ข้อมูล การทำความสะอาดข้อมูล และ PDPA)<br>
+              <a href="https://scbtechx.io/th/blogs/what-is-data-science/" target="_blank" rel="noopener">https://scbtechx.io/th/blogs/what-is-data-science/</a>
+            </div>
+          </li>
+          <li class="ref-item">
+            <span class="ref-num">5</span>
+            <div>
+              <strong>วิทยาลัยนานาชาติ มหาวิทยาลัยราชภัฏสวนสุนันทา (SSRUIC):</strong>
+              เอกสารประกอบความรู้ "Design Thinking คืออะไร? การคิดเชิงออกแบบใน 5 ขั้นตอน"<br>
+              <a href="https://ssruic.ssru.ac.th/useruploads/files/20210730/efbc4b29eebd221262cb6b573b86a994d7bdfeb0.pdf" target="_blank" rel="noopener">https://ssruic.ssru.ac.th/useruploads/files/20210730/efbc4b29eebd221262cb6b573b86a994d7bdfeb0.pdf</a>
+            </div>
+          </li>
+        </ol>
+        <div class="footer-meta">
+          <span>รายวิชาวิทยาการคำนวณ ระดับชั้นมัธยมศึกษาปีที่ 5</span>
+          <span>มาตรฐาน ว 4.2 ตัวชี้วัด ม.5/1</span>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
