@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อินโฟกราฟิก: วิทยาการข้อมูลและการคิดเชิงออกแบบ (ม.5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --purple: #7c3aed;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Prompt', sans-serif;
+      line-height: 1.3;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--secondary) 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .hero p.subtitle {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eff6ff;
+    }
+
+    .concept-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    /* K-P-A Grid */
+    .kpa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .kpa-card {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .kpa-badge {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .k-badge { background: var(--primary); }
+    .p-badge { background: var(--success); }
+    .a-badge { background: var(--purple); }
+
+    /* Topics Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .topics-grid { grid-template-columns: 1fr; }
+    }
+
+    .topic-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      border-top: 4px solid var(--secondary);
+    }
+
+    .topic-card.t1 { border-top-color: #2563eb; }
+    .topic-card.t2 { border-top-color: #0ea5e9; }
+    .topic-card.t3 { border-top-color: #10b981; }
+    .topic-card.t4 { border-top-color: #7c3aed; }
+
+    .topic-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .topic-card li { margin-bottom: 6px; }
+
+    /* Flow Diagram */
+    .flow-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-step {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .flow-step.dt {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+
+    .flow-arrow {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* Hook Question Box */
+    .hook-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+    }
+
+    .hook-box h2 {
+      color: #92400e;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hook-quote {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      color: #78350f;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hook-tip {
+      font-size: 0.93rem;
+      color: #78350f;
+    }
+
+    /* Footer References */
+    .footer-refs {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+    }
+
+    .footer-refs h2 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-refs ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .footer-refs li { margin-bottom: 8px; }
+
+    .footer-refs a {
+      color: #38bdf8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .footer-refs a:hover { text-decoration: underline; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .section-card, .hero, .hook-box, .footer-refs { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <span class="hero-badge">รายวิชาวิทยาการคำนวณ ชั้นมัธยมศึกษาปีที่ 5 • มาตรฐาน ว 4.2 ม.5/1</span>
+      <h1>วิทยาการข้อมูลและการคิดเชิงออกแบบ</h1>
+      <p class="subtitle">
+        เปลี่ยนข้อมูลมหาศาลในยุคดิจิทัลให้กลายเป็นคุณค่าและนวัตกรรม ด้วยกระบวนการวิทยาการข้อมูลผสานการคิดเชิงออกแบบอย่างมีจริยธรรม
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">4 หัวข้อ</div>
+          <div class="stat-label">สาระการเรียนรู้หลักครบวงจร</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5 ขั้นตอน</div>
+          <div class="stat-label">กระบวนการวิทยาการข้อมูล</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5 ระยะ</div>
+          <div class="stat-label">Design Thinking เข้าใจผู้ใช้</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">K • P • A</div>
+          <div class="stat-label">ครบทั้งความรู้ ทักษะ และจริยธรรม</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESSENTIAL CONCEPT & KPA -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        สาระสำคัญและจุดประสงค์การเรียนรู้ (K-P-A)
+      </h2>
+      <div class="concept-box">
+        <strong>สาระสำคัญ:</strong> ในยุคของข้อมูลสารสนเทศที่มีข้อมูลเกิดขึ้นมหาศาล <strong>วิทยาการข้อมูล (Data Science)</strong> คือศาสตร์ที่นำความรู้ด้านวิทยาการคอมพิวเตอร์ สถิติ และความเชี่ยวชาญเฉพาะด้านมาประยุกต์ใช้ผ่าน<strong>กระบวนการวิทยาการข้อมูล</strong>อย่างเป็นระบบ เมื่อผสานเข้ากับ<strong>การคิดเชิงออกแบบ (Design Thinking)</strong> ที่ยึดผู้ใช้เป็นศูนย์กลาง จะช่วยให้สามารถแก้ปัญหาในชีวิตจริงและสร้างมูลค่าเพิ่มให้แก่ผลิตภัณฑ์หรือบริการได้อย่างสร้างสรรค์ รู้เท่าทัน และมีจริยธรรม
+      </div>
+      <div class="kpa-grid">
+        <div class="kpa-card">
+          <span class="kpa-badge k-badge">K : ด้านความรู้</span>
+          <p>อธิบายความสำคัญของยุคข้อมูลสารสนเทศ ความหมายและขั้นตอนของกระบวนการวิทยาการข้อมูล รวมถึงหลักการคิดเชิงออกแบบสำหรับวิทยาการข้อมูลได้อย่างถูกต้อง</p>
+        </div>
+        <div class="kpa-card">
+          <span class="kpa-badge p-badge">P : ด้านทักษะและกระบวนการ</span>
+          <p>วิเคราะห์สถานการณ์ปัญหาในชีวิตจริงและออกแบบแนวทางการแก้ปัญหาหรือเพิ่มมูลค่าบริการ/ผลิตภัณฑ์ โดยบูรณาการกระบวนการวิทยาการข้อมูลร่วมกับการคิดเชิงออกแบบได้</p>
+        </div>
+        <div class="kpa-card">
+          <span class="kpa-badge a-badge">A : ด้านคุณลักษณะและเจตคติ</span>
+          <p>ตระหนักถึงความสำคัญของการใช้ข้อมูลอย่างมีจริยธรรม เคารพความเป็นส่วนตัว และทำงานร่วมกับผู้อื่นอย่างสร้างสรรค์</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CORE TOPICS -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        สรุปเนื้อหา 4 หัวข้อหลัก
+      </h2>
+      <div class="topics-grid">
+        <article class="topic-card t1">
+          <h3>1. ยุคของข้อมูลสารสนเทศ</h3>
+          <ul>
+            <li><strong>Big Data:</strong> ข้อมูลขนาดใหญ่ที่เกิดขึ้นตลอดเวลาจากสมาร์ตโฟน โซเชียลมีเดีย และ IoT</li>
+            <li><strong>ลักษณะสำคัญ:</strong> ปริมาณมาก (Volume), รวดเร็ว (Velocity), หลากหลายรูปแบบ (Variety)</li>
+            <li><strong>คุณค่าของข้อมูล:</strong> เปลี่ยนข้อมูลดิบ (Data) → สารสนเทศ (Information) → องค์ความรู้ (Knowledge) → ปัญญา (Wisdom)</li>
+          </ul>
+        </article>
+
+        <article class="topic-card t2">
+          <h3>2. วิทยาการข้อมูล (Data Science)</h3>
+          <ul>
+            <li><strong>การบูรณาการ 3 ศาสตร์:</strong> วิทยาการคอมพิวเตอร์ + คณิตศาสตร์และสถิติ + ความรู้เฉพาะด้าน (Domain Knowledge)</li>
+            <li><strong>เป้าหมายหลัก:</strong> ค้นหาแนวโน้ม รูปแบบ (Pattern) และพยากรณ์อนาคตเพื่อช่วยตัดสินใจ</li>
+            <li><strong>จริยธรรมข้อมูล:</strong> คุ้มครองข้อมูลส่วนบุคคล (PDPA) ไม่บิดเบือนข้อมูล และลดอคติ (Bias)</li>
+          </ul>
+        </article>
+
+        <article class="topic-card t3">
+          <h3>3. กระบวนการวิทยาการข้อมูล</h3>
+          <ul>
+            <li>ทำงานอย่างเป็นระบบและสามารถย้อนกลับไปปรับปรุงได้เสมอ</li>
+            <li>ช่วยให้คำตอบที่ได้มีความน่าเชื่อถือและตรวจสอบได้จริง</li>
+          </ul>
+          <div class="flow-wrap">
+            <div class="flow-step">1. ตั้งคำถาม</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">2. เก็บรวบรวม</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">3. สำรวจข้อมูล</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">4. วิเคราะห์</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">5. สื่อสารผล</div>
+          </div>
+        </article>
+
+        <article class="topic-card t4">
+          <h3>4. การคิดเชิงออกแบบสำหรับวิทยาการข้อมูล</h3>
+          <ul>
+            <li>นำ <strong>Design Thinking</strong> มาผสานกับข้อมูล เพื่อให้การแก้ปัญหา "ตรงใจผู้ใช้จริง"</li>
+            <li>เน้นการเข้าใจผู้ใช้ก่อน แล้วจึงใช้ข้อมูลสนับสนุนการสร้างต้นแบบและทดสอบ</li>
+          </ul>
+          <div class="flow-wrap">
+            <div class="flow-step dt">Empathize</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step dt">Define</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step dt">Ideate</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step dt">Prototype</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step dt">Test</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOOK QUESTION -->
+    <section class="hook-box">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        คำถามนำกระตุ้นการเรียนรู้ (Hook Question)
+      </h2>
+      <p class="hook-quote">
+        “ทำไมแอปพลิเคชันอย่าง TikTok, YouTube หรือ Spotify ถึงรู้ใจเรามากกว่าเพื่อนสนิท และถ้าเราเป็นเจ้าของโรงอาหารโรงเรียน เราจะนำแนวคิดแบบเดียวกันนี้มาแก้ปัญหาคิวยาวหรืออาหารเหลือทิ้งได้อย่างไร?”
+      </p>
+      <p class="hook-tip">
+        <strong>แนวทางเปิดคาบ (5–10 นาที):</strong> ให้นักเรียนยกตัวอย่างสิ่งที่แอปฯ แนะนำได้ตรงใจ → เชื่อมโยงว่าเบื้องหลังคือ "ข้อมูล" และ "การวิเคราะห์" → ชวนตั้งคำถามต่อว่าหากจะแก้ปัญหาโรงอาหาร ต้องเริ่มจากการเข้าใจคนกิน (Design Thinking) ควบคู่กับการเก็บข้อมูลอะไรบ้าง (Data Science) และต้องระวังเรื่องสิทธิส่วนบุคคลอย่างไร
+      </p>
+    </section>
+
+    <!-- REFERENCES -->
+    <footer class="footer-refs">
+      <h2>แหล่งข้อมูลอ้างอิงที่เชื่อถือได้</h2>
+      <ul>
+        <li>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) — หนังสือเรียนรายวิชาพื้นฐานวิทยาศาสตร์ เทคโนโลยี (วิทยาการคำนวณ) ม.5: <a href="https://www.ipst.ac.th" target="_blank" rel="noopener">https://www.ipst.ac.th</a></li>
+        <li>โครงการสอนออนไลน์ Project 14 สสวท. (รายวิชาวิทยาการคำนวณ ม.5): <a href="https://proj14.ipst.ac.th" target="_blank" rel="noopener">https://proj14.ipst.ac.th</a></li>
+        <li>IBM — What is Data Science?: <a href="https://www.ibm.com/topics/data-science" target="_blank" rel="noopener">https://www.ibm.com/topics/data-science</a></li>
+        <li>Hasso Plattner Institute of Design at Stanford (d.school) — Design Thinking Resources: <a href="https://dschool.stanford.edu" target="_blank" rel="noopener">https://dschool.stanford.edu</a></li>
+        <li>สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA) — ความรู้ด้านข้อมูลดิจิทัลและจริยธรรม: <a href="https://www.etda.or.th" target="_blank" rel="noopener">https://www.etda.or.th</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
