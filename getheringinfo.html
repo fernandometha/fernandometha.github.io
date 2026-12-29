@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>อินโฟกราฟิก: หลักการเก็บรวบรวมและสำรวจข้อมูล ม.5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0284c7;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 8px; }
+    .hero p { font-size: 1rem; opacity: 0.9; }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      background: #eff6ff;
+      border-bottom: 2px solid #dbeafe;
+      text-align: center;
+      padding: 16px;
+      gap: 10px;
+    }
+    .stat-item strong { display: block; font-size: 1.4rem; color: var(--primary); }
+    .stat-item span { font-size: 0.85rem; color: var(--muted); }
+    .section { padding: 30px; border-bottom: 1px solid #e2e8f0; }
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kpa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .kpa-card {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 5px solid var(--secondary);
+    }
+    .kpa-card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 6px; }
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
+    .step-icon { width: 48px; height: 48px; margin: 0 auto 12px; color: var(--secondary); }
+    .step-card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+    .hook-box {
+      background: #fef3c7;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .hook-box h3 { color: #b45309; margin-bottom: 8px; }
+    .footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 24px 30px;
+      font-size: 0.85rem;
+    }
+    .footer h4 { color: white; margin-bottom: 10px; }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 4px; }
+    .footer a { color: #38bdf8; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">วิทยาการคำนวณ ม.5 | มาตรฐาน ว 4.2 ตัวชี้วัด ม.5/1</div>
+      <h1>หลักการเก็บรวบรวมและสำรวจข้อมูล</h1>
+      <p>เปลี่ยนข้อมูลดิบให้เป็นองค์ความรู้ อย่างเป็นระบบและมีจริยธรรม</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-item"><strong>4 ขั้นตอน</strong><span>กระบวนการจัดการข้อมูล</span></div>
+      <div class="stat-item"><strong>K - P - A</strong><span>จุดประสงค์ครบ 3 ด้าน</span></div>
+      <div class="stat-item"><strong>PDPA</strong><span>คุ้มครองข้อมูลส่วนบุคคล</span></div>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">🎯 สาระสำคัญและจุดประสงค์การเรียนรู้</h2>
+      <p>การแก้ปัญหาด้วยข้อมูลอย่างมีประสิทธิภาพ ต้องเริ่มจากการเก็บรวบรวมข้อมูลที่เชื่อถือได้ นำมาเตรียมความพร้อมและทำความสะอาด ก่อนสำรวจหาแนวโน้มเบื้องต้น โดยคำนึงถึงจริยธรรมและการคุ้มครองข้อมูลส่วนบุคคลตลอดทุกขั้นตอน</p>
+      <div class="kpa-grid">
+        <div class="kpa-card">
+          <h3>K (ความรู้)</h3>
+          <p>อธิบายหลักการเก็บ เตรียม สำรวจข้อมูล และแนวทางคุ้มครองข้อมูลส่วนบุคคลได้</p>
+        </div>
+        <div class="kpa-card">
+          <h3>P (ทักษะ)</h3>
+          <p>ออกแบบการเก็บ ตรวจสอบความสมบูรณ์ และสำรวจข้อมูลเบื้องต้นได้อย่างเป็นระบบ</p>
+        </div>
+        <div class="kpa-card">
+          <h3>A (เจตคติ)</h3>
+          <p>ตระหนักถึงความถูกต้องของข้อมูล และใช้ข้อมูลส่วนบุคคลอย่างมีจริยธรรม</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">📊 4 องค์ประกอบหลักของบทเรียน</h2>
+      <div class="content-grid">
+        <div class="step-card">
+          <svg class="step-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+          <h3>1. การเก็บรวบรวมข้อมูล</h3>
+          <p>เลือกใช้แหล่งปฐมภูมิ (แบบสอบถาม/เซนเซอร์) และทุติยภูมิ ให้ตรงเป้าหมายและเชื่อถือได้</p>
+        </div>
+        <div class="step-card">
+          <svg class="step-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+          <h3>2. การเตรียมข้อมูล</h3>
+          <p>ทำความสะอาดข้อมูล จัดการค่าว่าง ข้อมูลซ้ำซ้อน ค่าผิดปกติ และปรับรูปแบบให้เป็นมาตรฐาน</p>
+        </div>
+        <div class="step-card">
+          <svg class="step-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          <h3>3. การสำรวจข้อมูล</h3>
+          <p>ใช้ค่าสถิติพื้นฐาน (ค่าเฉลี่ย มัธยฐาน) และกราฟ เพื่อค้นหาแนวโน้มและความสัมพันธ์</p>
+        </div>
+        <div class="step-card">
+          <svg class="step-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <h3>4. ข้อมูลส่วนบุคคล</h3>
+          <p>ข้อมูลที่ระบุตัวตนได้ ต้องขอความยินยอมก่อนเก็บ/ใช้ และรักษาความปลอดภัยตามหลัก PDPA</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="hook-box">
+        <h3>💡 คำถามนำชวนคิด (Hook Question)</h3>
+        <p>"หากนักเรียนต้องการสำรวจความพึงพอใจเมนูอาหารกลางวันของโรงเรียนเพื่อเสนอปรับปรุงในเทอมหน้า นักเรียนจะเก็บข้อมูลอย่างไรให้ได้ความจริงมากที่สุด และมีข้อมูลอะไรบ้างที่ไม่ควรถามหรือต้องระวังเป็นพิเศษ?"</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <h4>📚 แหล่งข้อมูลอ้างอิง</h4>
+      <ul>
+        <li>• สสวท. (IPST) วิทยาการคำนวณ ม.5: <a href="https://www.ipst.ac.th/" target="_blank">https://www.ipst.ac.th/</a></li>
+        <li>• สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC): <a href="https://www.pdpc.or.th/" target="_blank">https://www.pdpc.or.th/</a></li>
+        <li>• ศูนย์กลางข้อมูลเปิดภาครัฐ (DGA): <a href="https://data.go.th/" target="_blank">https://data.go.th/</a></li>
+        <li>• สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA): <a href="https://www.etda.or.th/" target="_blank">https://www.etda.or.th/</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
