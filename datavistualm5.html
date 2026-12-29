@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>การเล่าเรื่องจากภาพและการสื่อสารด้วยข้อมูล — วิทยาการคำนวณ ม.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #eaf1f3;
+      --border: #d5e0e5;
+      --ink: #0f1f2a;
+      --muted: #4b616e;
+      --brand: #0c4a6e;
+      --brand-deep: #08334d;
+      --brand-soft: #e0f2fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --coral: #e11d48;
+      --coral-soft: #ffe4e6;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 6px rgba(15, 31, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 31, 42, 0.08);
+      --font-head: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .infographic-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-12);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 58%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: var(--space-8);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-head);
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .badge-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      margin-bottom: var(--space-3);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 780px;
+      margin-bottom: var(--space-6);
+    }
+
+    .standard-banner {
+      background: rgba(8, 51, 77, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: var(--space-6);
+    }
+
+    .standard-banner strong {
+      color: #fcd34d;
+      font-family: var(--font-head);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-number {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fcd34d;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .stat-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+    }
+
+    /* SECTION HEADERS */
+    .section-block {
+      margin-bottom: var(--space-8);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(20px, 2.8vw, 24px);
+      color: var(--ink);
+    }
+
+    /* CORE CONCEPT & KPA */
+    .concept-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: var(--space-5) var(--space-6);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-5);
+    }
+
+    .concept-label {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin-bottom: var(--space-2);
+    }
+
+    .concept-text {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .kpa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .kpa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .kpa-top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .kpa-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pill-k { background: var(--brand-soft); color: var(--brand); }
+    .pill-p { background: var(--teal-soft); color: #0f766e; }
+    .pill-a { background: var(--amber-soft); color: #b45309; }
+
+    .kpa-card h3 {
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .kpa-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpa-card p {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    /* HOOK QUESTION BOX */
+    .hook-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hook-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #d97706;
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: var(--space-3);
+    }
+
+    .hook-question {
+      font-family: var(--font-head);
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 700;
+      color: #78350f;
+      margin-bottom: var(--space-4);
+    }
+
+    .hook-guide {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      font-size: 14.5px;
+      color: #451a03;
+    }
+
+    .hook-steps {
+      margin: var(--space-2) 0 0;
+      padding-left: var(--space-5);
+    }
+
+    .hook-steps li {
+      margin-bottom: 6px;
+    }
+
+    /* ANALYTICS COMPARISON */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    .analytic-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .panel-desc-head {
+      border-top: 5px solid var(--brand);
+    }
+
+    .panel-pred-head {
+      border-top: 5px solid var(--teal);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .kicker-blue { color: var(--brand); }
+    .kicker-teal { color: var(--teal); }
+
+    .analytic-panel h3 {
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .question-chip {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .chip-blue { background: var(--brand-soft); color: var(--brand-deep); }
+    .chip-teal { background: var(--teal-soft); color: #115e59; }
+
+    .svg-diagram-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      text-align: center;
+    }
+
+    .svg-diagram-wrap svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: var(--space-5);
+      font-size: 14.5px;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+    }
+
+    /* COMPARISON TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-6);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f9fbfc;
+    }
+
+    /* DATA VIZ & STORYTELLING */
+    .story-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-6);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .pillar-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .pillar-box h4 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand-deep);
+    }
+
+    .pillar-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .chart-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .chart-mini {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .chart-mini svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .chart-mini-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .chart-mini-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ETHICS & VALUE CREATION */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .ethics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--coral);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ethics-card h3, .value-card h3 {
+      font-size: 18px;
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bad-vs-good {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+      background: #f8fafc;
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .bvg-item {
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .bvg-item svg {
+      width: 100%;
+      max-width: 130px;
+      height: auto;
+    }
+
+    /* PART 4: GROUP ACTIVITY */
+    .activity-banner {
+      background: var(--brand-deep);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .rule-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .rule-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: var(--font-head);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .teacher-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .teacher-box h4 {
+      font-size: 16px;
+      margin-bottom: var(--space-3);
+      color: var(--brand-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .check-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .check-box-icon {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--teal);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* REFERENCES FOOTER */
+    .references-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-list {
+      margin: var(--space-3) 0 0;
+      padding-left: var(--space-5);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ref-list li {
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .ref-list strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .infographic-shell {
+        padding: var(--space-4) var(--space-3) var(--space-8);
+      }
+      .hero {
+        padding: var(--space-6) var(--space-4);
+      }
+      .bad-vs-good {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 13px;
+      }
+      .infographic-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #0c4a6e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+      }
+      .section-block, .analytic-panel, .kpa-card, .story-panel, .teacher-box, .references-footer {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="infographic-shell">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-glass">รายวิชาวิทยาการคำนวณ ชั้นมัธยมศึกษาปีที่ 5</span>
+        <span class="badge badge-amber">มาตรฐาน ว 4.2 ตัวชี้วัด ม.5/1</span>
+      </div>
+      <h1>การเล่าเรื่องจากภาพและการสื่อสารด้วยข้อมูล</h1>
+      <p class="hero-subtitle">
+        เชื่อมโยง <strong>การวิเคราะห์ข้อมูลเชิงพรรณนา (Descriptive Analytics)</strong> และ <strong>การวิเคราะห์ข้อมูลเชิงทำนาย (Predictive Analytics)</strong> สู่การทำข้อมูลให้เป็นภาพ (Data Visualization) และการเล่าเรื่องราวจากข้อมูลอย่างสร้างสรรค์ รู้เท่าทัน และมีจริยธรรม
+      </p>
+
+      <div class="standard-banner">
+        <strong>มาตรฐาน ว 4.2 ม.5/1:</strong> รวบรวม วิเคราะห์ข้อมูล และใช้ความรู้ด้านวิทยาการคอมพิวเตอร์ สื่อดิจิทัล เทคโนโลยีสารสนเทศในการแก้ปัญหาหรือเพิ่มมูลค่าให้กับบริการหรือผลิตภัณฑ์ที่ใช้ในชีวิตจริงอย่างสร้างสรรค์
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number">2 รูปแบบ</div>
+          <div class="stat-label">การวิเคราะห์ข้อมูลหลัก</div>
+          <div class="stat-desc">เชิงพรรณนา (อดีต-ปัจจุบัน) และเชิงทำนาย (แนวโน้มอนาคต)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3 องค์ประกอบ</div>
+          <div class="stat-label">หัวใจ Data Storytelling</div>
+          <div class="stat-desc">ข้อมูล (Data) + ภาพ (Visualization) + เรื่องเล่า (Narrative)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3 มิติ K-P-A</div>
+          <div class="stat-label">เป้าหมายการเรียนรู้ครบวงจร</div>
+          <div class="stat-desc">เข้าใจหลักการ สร้างสื่อภาพได้จริง และสื่อสารอย่างซื่อสัตย์</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&le; 5 คำ</div>
+          <div class="stat-label">ภารกิจกลุ่มภาพสัญลักษณ์</div>
+          <div class="stat-desc">กิจกรรม Active Learning 5 กลุ่ม สื่อความหมายด้วยภาพเป็นหลัก</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: CORE CONCEPT & K-P-A -->
+    <section class="section-block" aria-labelledby="sec-kpa">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title" id="sec-kpa">สาระสำคัญและจุดประสงค์การเรียนรู้ (K–P–A)</h2>
+      </div>
+
+      <div class="concept-box">
+        <span class="concept-label">สาระสำคัญ / ความคิดรวบยอด (Core Concept)</span>
+        <p class="concept-text">
+          การนำข้อมูลมาแก้ปัญหาหรือเพิ่มมูลค่าให้กับบริการและผลิตภัณฑ์ในชีวิตจริง เริ่มต้นจากการทำความเข้าใจอดีตและปัจจุบันด้วย <strong>การวิเคราะห์ข้อมูลเชิงพรรณนา (Descriptive Analytics)</strong> และคาดการณ์แนวโน้มในอนาคตด้วย <strong>การวิเคราะห์ข้อมูลเชิงทำนาย (Predictive Analytics)</strong> จากนั้นจึงถ่ายทอดผลลัพธ์ผ่าน <strong>การทำข้อมูลให้เป็นภาพ (Data Visualization)</strong> และการร้อยเรียงบริบทเป็น <strong>การเล่าเรื่องด้วยข้อมูล (Data Storytelling)</strong> เพื่อให้ผู้รับสารเข้าใจประเด็นสำคัญได้อย่างตรงจุด นำไปสู่การตัดสินใจอย่างมีประสิทธิภาพ รู้เท่าทัน และไม่บิดเบือนข้อเท็จจริง
+        </p>
+      </div>
+
+      <div class="kpa-grid">
+        <article class="kpa-card">
+          <div class="kpa-top">
+            <span class="kpa-pill pill-k">K</span>
+            <div>
+              <h3>ด้านความรู้ (Knowledge)</h3>
+              <span class="kpa-sub">วิเคราะห์และเปรียบเทียบหลักการ</span>
+            </div>
+          </div>
+          <p>
+            อธิบายและเปรียบเทียบความแตกต่างของการวิเคราะห์ข้อมูลเชิงพรรณนาและการวิเคราะห์ข้อมูลเชิงทำนาย พร้อมระบุหลักการเลือกใช้แผนภาพและองค์ประกอบของการเล่าเรื่องด้วยข้อมูลได้อย่างถูกต้อง
+          </p>
+        </article>
+
+        <article class="kpa-card">
+          <div class="kpa-top">
+            <span class="kpa-pill pill-p">P</span>
+            <div>
+              <h3>ด้านทักษะและกระบวนการ (Process)</h3>
+              <span class="kpa-sub">ออกแบบและสื่อสารข้อมูลด้วยภาพ</span>
+            </div>
+          </div>
+          <p>
+            ออกแบบภาพข้อมูลหรือสัญลักษณ์เพื่อสื่อสารผลการวิเคราะห์ข้อมูลสำหรับแก้ปัญหาหรือเพิ่มมูลค่าให้ผลิตภัณฑ์และบริการในชีวิตจริงได้อย่างเป็นลำดับขั้นตอนและเข้าใจง่าย
+          </p>
+        </article>
+
+        <article class="kpa-card">
+          <div class="kpa-top">
+            <span class="kpa-pill pill-a">A</span>
+            <div>
+              <h3>ด้านคุณลักษณะและเจตคติ (Attitude)</h3>
+              <span class="kpa-sub">รู้เท่าทันและมีจริยธรรมทางข้อมูล</span>
+            </div>
+          </div>
+          <p>
+            ตระหนักถึงความซื่อสัตย์และจริยธรรมในการนำเสนอข้อมูล ไม่ปรับสเกลหรือบิดเบือนแผนภาพให้ผู้รับสารเข้าใจผิด และเคารพความเป็นส่วนตัวของเจ้าของข้อมูล
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOOK QUESTION -->
+    <section class="section-block" aria-labelledby="sec-hook">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title" id="sec-hook">คำถามนำกระตุ้นการเรียนรู้ (Hook Question — เปิดคาบ 5–10 นาที)</h2>
+      </div>
+
+      <div class="hook-card">
+        <span class="hook-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          คำถามชวนคิดก่อนเริ่มเรียน
+        </span>
+        <p class="hook-question">
+          “ถ้าร้านชานมในโรงเรียนมอบตารางยอดขายดิบ 1,000 แถวให้นักเรียนช่วยเพิ่มยอดขายในเดือนหน้า นักเรียนจะเปลี่ยนตัวเลขเหล่านั้นให้เป็น ‘ภาพ 1 ภาพ’ เพื่อสรุปสิ่งที่เกิดขึ้นแล้วและคาดการณ์เมนูที่จะขายดีให้เจ้าของร้านตัดสินใจได้ใน 1 นาทีได้อย่างไร?”
+        </p>
+        <div class="hook-guide">
+          <strong>แนวทางการจัดกิจกรรมเปิดคาบเรียน (5–10 นาที):</strong>
+          <ol class="hook-steps">
+            <li><strong>นาทีที่ 1–3 (กระตุ้นปัญหา):</strong> ครูแสดงภาพตารางตัวเลขแน่นขนัดเทียบกับกราฟสรุป 1 ภาพ แล้วถามนักเรียนว่าแบบใดช่วยให้ตัดสินใจสั่งวัตถุดิบได้เร็วกว่ากัน</li>
+            <li><strong>นาทีที่ 4–7 (ระดมสมองเชื่อม K-P):</strong> สุ่มถามนักเรียน 2–3 คนว่า “ข้อมูลอดีตบอกอะไรเราได้บ้าง (เชื่อมสู่ <em>เชิงพรรณนา</em>)” และ “เราจะเดาแนวโน้มเดือนหน้าจากอะไร เช่น อากาศร้อนหรือช่วงสอบ (เชื่อมสู่ <em>เชิงทำนาย</em>)”</li>
+            <li><strong>นาทีที่ 8–10 (เชื่อมสู่ A):</strong> ตั้งคำถามทิ้งท้ายว่า “ถ้าคนทำกราฟแอบตัดแกนตัวเลขให้ดูเหมือนยอดขายพุ่งสูงเกินจริง เจ้าของร้านจะเสียหายอย่างไร?” เพื่อนำเข้าสู่จริยธรรมการสื่อสารข้อมูล</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CORE CONTENT - DESCRIPTIVE VS PREDICTIVE -->
+    <section class="section-block" aria-labelledby="sec-analytics">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title" id="sec-analytics">สรุปเนื้อหาส่วนที่ 1: การวิเคราะห์ข้อมูลเชิงพรรณนา vs เชิงทำนาย</h2>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Descriptive Card -->
+        <article class="analytic-panel panel-desc-head">
+          <div>
+            <span class="panel-kicker kicker-blue">1. Descriptive Analytics</span>
+            <h3>การวิเคราะห์ข้อมูลเชิงพรรณนา</h3>
+          </div>
+          <span class="question-chip chip-blue">ตอบคำถามว่า: “เกิดอะไรขึ้นบ้างในอดีตถึงปัจจุบัน?”</span>
+          <p>
+            เป็นการวิเคราะห์ขั้นพื้นฐานเพื่ออธิบายลักษณะและเห็นภาพรวมของชุดข้อมูล รวมถึงความสัมพันธ์เบื้องต้นของข้อมูลที่เก็บรวบรวมมาแล้ว
+          </p>
+
+          <div class="svg-diagram-wrap">
+            <!-- Inline SVG: Bar chart with mean dashed line (Illustrative schema) -->
+            <svg viewBox="0 0 320 150" role="img" aria-label="แผนภาพจำลองการวิเคราะห์เชิงพรรณนา แสดงกราฟแท่งและเส้นค่าเฉลี่ย">
+              <line x1="36" y1="125" x2="296" y2="125" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="36" y1="20" x2="36" y2="125" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Bars -->
+              <rect x="58" y="68" width="32" height="57" rx="4" fill="#38bdf8"/>
+              <rect x="110" y="42" width="32" height="83" rx="4" fill="#0284c7"/>
+              <rect x="162" y="82" width="32" height="43" rx="4" fill="#38bdf8"/>
+              <rect x="214" y="30" width="32" height="95" rx="4" fill="#0c4a6e"/>
+              <!-- Mean line -->
+              <line x1="36" y1="62" x2="290" y2="62" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4"/>
+              <rect x="220" y="44" width="68" height="16" rx="4" fill="#fef3c7"/>
+              <text x="254" y="55" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle" font-family="Prompt, sans-serif">ค่ากลาง (Mean)</text>
+              <!-- Axis labels -->
+              <text x="74" y="141" font-size="11" fill="#475569" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">จ.</text>
+              <text x="126" y="141" font-size="11" fill="#475569" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">อ.</text>
+              <text x="178" y="141" font-size="11" fill="#475569" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">พ.</text>
+              <text x="230" y="141" font-size="11" fill="#475569" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">พฤ.</text>
+            </svg>
+            <div class="svg-caption">ภาพจำลองหลักการ: สรุปยอดรายวันเทียบกับค่ากลางของข้อมูล</div>
+          </div>
+
+          <ul class="feature-list">
+            <li><strong>สถิติที่ใช้บ่อย:</strong> สัดส่วนหรือร้อยละ (%), การวัดค่ากลาง (ค่าเฉลี่ย มัธยฐาน ฐานนิยม), การวัดการกระจาย (ส่วนเบี่ยงเบนมาตรฐาน: SD) และการหาความสัมพันธ์ (Correlation)</li>
+            <li><strong>ตัวอย่างใกล้ตัว:</strong> สรุปคะแนนสอบเฉลี่ยของห้อง, สัดส่วนประเภทขยะในโรงเรียนในรอบเดือนที่ผ่านมา</li>
+          </ul>
+        </article>
+
+        <!-- Predictive Card -->
+        <article class="analytic-panel panel-pred-head">
+          <div>
+            <span class="panel-kicker kicker-teal">2. Predictive Analytics</span>
+            <h3>การวิเคราะห์ข้อมูลเชิงทำนาย</h3>
+          </div>
+          <span class="question-chip chip-teal">ตอบคำถามว่า: “อะไรน่าจะเกิดขึ้นต่อไปในอนาคต?”</span>
+          <p>
+            เป็นการนำข้อมูลในอดีตมาหารูปแบบหรือความสัมพันธ์ เพื่อคาดการณ์ผลลัพธ์หรือแนวโน้มที่อาจจะเกิดขึ้น ช่วยให้วางแผนล่วงหน้าได้อย่างมีประสิทธิภาพ
+          </p>
+
+          <div class="svg-diagram-wrap">
+            <!-- Inline SVG: Scatter plot + linear trend prediction & k-NN concept -->
+            <svg viewBox="0 0 320 150" role="img" aria-label="แผนภาพจำลองการวิเคราะห์เชิงทำนาย แสดงจุดข้อมูลและเส้นแนวโน้มคาดการณ์อนาคต">
+              <line x1="36" y1="125" x2="296" y2="125" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="36" y1="20" x2="36" y2="125" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Future zone -->
+              <rect x="215" y="20" width="80" height="105" fill="#ccfbf1" opacity="0.55"/>
+              <text x="255" y="34" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" font-family="Prompt, sans-serif">ช่วงคาดการณ์</text>
+              <!-- Past data points -->
+              <circle cx="62" cy="106" r="5" fill="#0c4a6e"/>
+              <circle cx="95" cy="92" r="5" fill="#0c4a6e"/>
+              <circle cx="130" cy="84" r="5" fill="#0c4a6e"/>
+              <circle cx="165" cy="68" r="5" fill="#0c4a6e"/>
+              <circle cx="198" cy="58" r="5" fill="#0c4a6e"/>
+              <!-- Trend line -->
+              <line x1="50" y1="112" x2="210" y2="52" stroke="#0d9488" stroke-width="2.5"/>
+              <line x1="210" y1="52" x2="282" y2="26" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <circle cx="264" cy="32" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <text x="130" y="141" font-size="11" fill="#475569" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">ข้อมูลในอดีต (ตัวแปรต้น → ตัวแปรตาม)</text>
+            </svg>
+            <div class="svg-caption">ภาพจำลองหลักการ: ใช้รูปแบบข้อมูลอดีตลากเส้นแนวโน้มคาดการณ์อนาคต</div>
+          </div>
+
+          <ul class="feature-list">
+            <li><strong>เทคนิคในระดับ ม.5:</strong> การทำนายเชิงตัวเลข (เช่น สมการเชิงเส้น / Linear Regression) และการทำนายเชิงหมวดหมู่ (เช่น วิธีเพื่อนบ้านใกล้สุด <em>k</em> ตัว หรือ <em>k</em>-NN)</li>
+            <li><strong>ตัวอย่างใกล้ตัว:</strong> คาดการณ์ยอดขายไอศกรีมจากอุณหภูมิรายวัน, ทำนายกลุ่มความสนใจของลูกค้าเพื่อจัดโปรโมชันล่วงหน้า</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ประเด็นเปรียบเทียบ</th>
+              <th>การวิเคราะห์ข้อมูลเชิงพรรณนา (Descriptive)</th>
+              <th>การวิเคราะห์ข้อมูลเชิงทำนาย (Predictive)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>เป้าหมายหลัก</strong></td>
+              <td>สรุปภาพรวมของสิ่งที่เกิดขึ้นแล้วให้เข้าใจง่าย</td>
+              <td>คาดการณ์แนวโน้มหรือผลลัพธ์ที่น่าจะเกิดขึ้นในอนาคต</td>
+            </tr>
+            <tr>
+              <td><strong>ช่วงเวลาที่มุ่งเน้น</strong></td>
+              <td>อดีต – ปัจจุบัน</td>
+              <td>อนาคต (โดยอ้างอิงจากรูปแบบข้อมูลในอดีต)</td>
+            </tr>
+            <tr>
+              <td><strong>เครื่องมือ/วิธีการหลัก</strong></td>
+              <td>ร้อยละ ค่าเฉลี่ย มัธยฐาน ฐานนิยม ส่วนเบี่ยงเบนมาตรฐาน</td>
+              <td>การถดถอยเชิงเส้น (Linear Regression), การจัดกลุ่ม/จำแนก (เช่น k-NN)</td>
+            </tr>
+            <tr>
+              <td><strong>การนำไปเพิ่มมูลค่า</strong></td>
+              <td>ทราบจุดแข็ง-จุดอ่อนของบริการปัจจุบันจากข้อมูลจริง</td>
+              <td>วางแผนสำรองวัตถุดิบ จัดโปรโมชัน หรือป้องกันปัญหาล่วงหน้า</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DATA VISUALIZATION & DATA STORYTELLING -->
+    <section class="section-block" aria-labelledby="sec-story">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title" id="sec-story">สรุปเนื้อหาส่วนที่ 2: การทำข้อมูลให้เป็นภาพและการเล่าเรื่องด้วยข้อมูล</h2>
+      </div>
+
+      <div class="story-panel">
+        <p>
+          <strong>Data Visualization</strong> ช่วยให้ผู้รับสาร <em>“มองเห็นข้อมูล”</em> ได้อย่างรวดเร็วผ่านแผนภูมิและตัวแปรทางการมองเห็น (เช่น ขนาด สี ตำแหน่ง) ส่วน <strong>Data Storytelling</strong> ช่วยให้ผู้รับสาร <em>“เข้าใจความหมายของข้อมูล”</em> เพื่อเปลี่ยนข้อมูลเชิงลึก (Insight) ให้เป็นการตัดสินใจลงมือทำ (Action) โดยตอบคำถาม 3 ข้อ: <strong>เกิดอะไรขึ้น? ทำไมจึงเป็นเช่นนั้น? และควรทำอะไรต่อไป?</strong>
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-box">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0c4a6e" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              1. ข้อมูล (Data)
+            </h4>
+            <p>หลักฐานจากผลการวิเคราะห์เชิงพรรณนาและเชิงทำนายที่ถูกต้อง ตรวจสอบที่มาและฐานคำนวณได้</p>
+          </div>
+          <div class="pillar-box">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
+              2. ภาพข้อมูล (Visualization)
+            </h4>
+            <p>เลือกแผนภูมิให้ตรงกับลักษณะข้อมูล เน้นจุดสำคัญ ลดสิ่งรบกวนสายตา และใช้สีสื่อความหมายอย่างชัดเจน</p>
+          </div>
+          <div class="pillar-box">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              3. เรื่องเล่า (Narrative)
+            </h4>
+            <p>จัดลำดับเรื่องราว (บริบท → ปัญหาที่พบ → แนวโน้มและทางออก) ให้เหมาะกับผู้ฟังและนำไปใช้งานได้ทันที</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 17px; margin-bottom: 12px;">หลักการเลือกใช้แผนภาพให้เหมาะกับวัตถุประสงค์</h3>
+        <div class="chart-selector-grid">
+          <div class="chart-mini">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="6" y="18" width="6" height="16" rx="2" fill="#0284c7"/>
+              <rect x="16" y="8" width="6" height="26" rx="2" fill="#0c4a6e"/>
+              <rect x="26" y="14" width="6" height="20" rx="2" fill="#38bdf8"/>
+              <line x1="4" y1="34" x2="36" y2="34" stroke="#64748b" stroke-width="2"/>
+            </svg>
+            <div>
+              <div class="chart-mini-title">แผนภูมิแท่ง (Bar)</div>
+              <div class="chart-mini-desc">เปรียบเทียบปริมาณระหว่างหมวดหมู่</div>
+            </div>
+          </div>
+
+          <div class="chart-mini">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <polyline points="6,28 15,20 24,23 34,10" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="6" cy="28" r="2.5" fill="#0f766e"/>
+              <circle cx="15" cy="20" r="2.5" fill="#0f766e"/>
+              <circle cx="24" cy="23" r="2.5" fill="#0f766e"/>
+              <circle cx="34" cy="10" r="2.5" fill="#0f766e"/>
+              <line x1="4" y1="34" x2="36" y2="34" stroke="#64748b" stroke-width="2"/>
+            </svg>
+            <div>
+              <div class="chart-mini-title">กราฟเส้น (Line)</div>
+              <div class="chart-mini-desc">แสดงแนวโน้มการเปลี่ยนแปลงตามเวลา</div>
+            </div>
+          </div>
+
+          <div class="chart-mini">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="14" fill="#38bdf8"/>
+              <path d="M20 20 L20 6 A14 14 0 0 1 33 25 Z" fill="#0c4a6e"/>
+              <path d="M20 20 L33 25 A14 14 0 0 1 12 31 Z" fill="#0d9488"/>
+            </svg>
+            <div>
+              <div class="chart-mini-title">วงกลม/โดนัท (Pie)</div>
+              <div class="chart-mini-desc">แสดงสัดส่วนย่อยเทียบกับทั้งหมด (ไม่ควรเกิน 5 ส่วน)</div>
+            </div>
+          </div>
+
+          <div class="chart-mini">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="10" cy="28" r="2.8" fill="#d97706"/>
+              <circle cx="16" cy="23" r="2.8" fill="#d97706"/>
+              <circle cx="22" cy="19" r="2.8" fill="#d97706"/>
+              <circle cx="27" cy="15" r="2.8" fill="#d97706"/>
+              <circle cx="32" cy="10" r="2.8" fill="#d97706"/>
+              <line x1="4" y1="34" x2="36" y2="34" stroke="#64748b" stroke-width="2"/>
+              <line x1="6" y1="6" x2="6" y2="34" stroke="#64748b" stroke-width="2"/>
+            </svg>
+            <div>
+              <div class="chart-mini-title">การกระจาย (Scatter)</div>
+              <div class="chart-mini-desc">ดูความสัมพันธ์ของข้อมูล 2 ตัวแปร และแนวโน้มทำนาย</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ethics & Real-world Value -->
+      <div class="ethics-grid">
+        <article class="ethics-card">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            ข้อควรระวังและจริยธรรมการสื่อสารข้อมูล
+          </h3>
+          <ul class="feature-list">
+            <li><strong>ไม่บิดเบือนสเกลแกนตั้ง:</strong> แผนภูมิแท่งควรเริ่มแกนที่ 0 เสมอ เพื่อไม่ให้ส่วนต่างเล็กน้อยดูพุ่งสูงเกินจริง</li>
+            <li><strong>ไม่อ้างเหตุและผลเกินข้อมูล:</strong> ความสัมพันธ์ของข้อมูล (Correlation) ไม่ได้แปลว่าเป็นสาเหตุโดยตรงเสมอไป</li>
+            <li><strong>คุ้มครองข้อมูลส่วนบุคคล:</strong> ปกปิดชื่อหรือข้อมูลระบุตัวตนก่อนนำข้อมูลมาเผยแพร่</li>
+          </ul>
+          <div class="bad-vs-good">
+            <div class="bvg-item">
+              <svg viewBox="0 0 120 70" role="img" aria-label="กราฟตัดแกนเริ่มที่ 95 ทำให้ดูต่างกันมากผิดปกติ">
+                <line x1="24" y1="56" x2="110" y2="56" stroke="#94a3b8"/>
+                <text x="12" y="57" font-size="9" fill="#e11d48" font-weight="700">95</text>
+                <text x="10" y="18" font-size="9" fill="#64748b">100</text>
+                <rect x="40" y="44" width="22" height="12" fill="#fda4af"/>
+                <rect x="76" y="16" width="22" height="40" fill="#e11d48"/>
+              </svg>
+              <strong style="color:#be123c;">ผิดจริยธรรม: ตัดแกนหลอกตา</strong>
+            </div>
+            <div class="bvg-item">
+              <svg viewBox="0 0 120 70" role="img" aria-label="กราฟเริ่มแกนที่ 0 แสดงสัดส่วนตามจริง">
+                <line x1="24" y1="56" x2="110" y2="56" stroke="#94a3b8"/>
+                <text x="14" y="57" font-size="9" fill="#0f766e" font-weight="700">0</text>
+                <text x="10" y="18" font-size="9" fill="#64748b">100</text>
+                <rect x="40" y="19" width="22" height="37" fill="#5eead4"/>
+                <rect x="76" y="16" width="22" height="40" fill="#0d9488"/>
+              </svg>
+              <strong style="color:#0f766e;">ซื่อสัตย์: เริ่มแกนที่ 0 ตามจริง</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="value-card">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c4a6e" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            การประยุกต์ใช้เพื่อเพิ่มมูลค่าในชีวิตจริง
+          </h3>
+          <ul class="feature-list">
+            <li><strong>ร้านค้าและผลิตภัณฑ์ชุมชน:</strong> วิเคราะห์ยอดขายรายสัปดาห์ (พรรณนา) ร่วมกับแนวโน้มเทศกาล (ทำนาย) เพื่อจัดชุดสินค้าขายดีและลดของเหลือทิ้ง</li>
+            <li><strong>การบริการในโรงเรียน:</strong> วิเคราะห์สถิติช่วงเวลาแออัดของโรงอาหารหรือห้องสมุด แล้วทำป้ายอินโฟกราฟิกแนะนำช่วงเวลาเข้าใช้บริการที่รวดเร็ว</li>
+            <li><strong>สุขภาพและสิ่งแวดล้อม:</strong> แสดงแนวโน้มค่าฝุ่น PM2.5 รายชั่วโมงพร้อมสัญลักษณ์สีเตือนภัย เพื่อให้คนในชุมชนเตรียมหน้ากากป้องกันล่วงหน้า</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GROUP ACTIVITY (5 GROUPS, <= 5 WORDS) -->
+    <section class="section-block" aria-labelledby="sec-activity">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title" id="sec-activity">ตารางกิจกรรมกลุ่มสื่อความหมายด้วยภาพสัญลักษณ์ (5 กลุ่ม)</h2>
+      </div>
+
+      <div class="activity-banner">
+        <div>
+          <strong style="font-family: var(--font-head); font-size: 16px;">กติกาหลักของภารกิจ Visual Storytelling Challenge</strong>
+          <p style="font-size: 13.5px; color: rgba(255,255,255,0.88);">สื่อความหมายด้วยภาพและสัญลักษณ์ให้มากที่สุด อธิบายปากเปล่าประกอบได้ และครูเดินตรวจเซ็นชื่อให้ผ่านเป็นระยะ</p>
+        </div>
+        <div class="rule-pills">
+          <span class="rule-pill">แบ่ง 5 กลุ่มครบ K–P–A</span>
+          <span class="rule-pill">ไทย/อังกฤษรวมกันไม่เกิน 5 คำ</span>
+          <span class="rule-pill">ครูเซ็นผ่าน 3 ระยะ</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">1. ชื่อกลุ่มและชื่อหัวข้อ</th>
+              <th style="width: 26%;">2. แนวคิดหลัก</th>
+              <th style="width: 27%;">3. ตัวอย่างสถานการณ์หรือบริบทเพิ่มเติม</th>
+              <th style="width: 27%;">4. แนวทางการใช้ภาพหรือสัญลักษณ์ (คำ &le; 5 คำ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>กลุ่มที่ 1: นักสืบอดีต</strong><br><span style="color:var(--muted); font-size:13px;">การวิเคราะห์ข้อมูลเชิงพรรณนา (K, P)</span></td>
+              <td>การใช้สถิติพื้นฐาน (ร้อยละ ค่ากลาง การกระจาย) สรุปว่าเกิดอะไรขึ้นบ้างจากข้อมูลที่ผ่านมา</td>
+              <td>สรุปพฤติกรรมการเลือกซื้อเครื่องดื่มของนักเรียน ม.5 ในโรงอาหารตลอดสัปดาห์ที่ผ่านมา</td>
+              <td>วาดไอคอนแก้วน้ำขนาดต่างกัน แท่งเปรียบเทียบ เส้นประค่าเฉลี่ยกึ่งกลาง และคำสั้น ๆ เช่น <em>“สรุปยอดขายสัปดาห์ก่อน”</em></td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มที่ 2: นักพยากรณ์อนาคต</strong><br><span style="color:var(--muted); font-size:13px;">การวิเคราะห์ข้อมูลเชิงทำนาย (K, P)</span></td>
+              <td>การหารูปแบบความสัมพันธ์จากข้อมูลอดีตเพื่อคาดการณ์ผลลัพธ์หรือแนวโน้มในอนาคต</td>
+              <td>คาดการณ์ความต้องการร่มและเสื้อกันฝนหน้าโรงเรียนจากแนวโน้มปริมาณเมฆและสถิติฝนตก</td>
+              <td>วาดจุดข้อมูลเรียงตามอุณหภูมิ/เมฆ ลูกศรเส้นประพุ่งไปข้างหน้าสู่ไอคอนร่ม พร้อมคำจำกัด เช่น <em>“แนวโน้มพรุ่งนี้ขายดี”</em></td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มที่ 3: สถาปนิกแผนภาพ</strong><br><span style="color:var(--muted); font-size:13px;">การทำข้อมูลให้เป็นภาพ (K, P)</span></td>
+              <td>การแปลงข้อมูลตัวเลขซับซ้อนเป็นแผนภูมิและตัวแปรการมองเห็น (สี ขนาด รูปทรง) ที่เหมาะสม</td>
+              <td>เปลี่ยนตารางสถิติขยะรีไซเคิล 4 ประเภทในโรงเรียนให้เป็นป้ายรณรงค์ที่มองเข้าใจใน 5 วินาที</td>
+              <td>วาดตารางตัวเลขรก ๆ ลูกศรชี้แปลงร่างเป็นกราฟแท่ง/โดนัทแยกสีชัดเจน พร้อมคำสั้น ๆ เช่น <em>“ภาพชัด เข้าใจทันที”</em></td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มที่ 4: นักเล่าเรื่องสร้างมูลค่า</strong><br><span style="color:var(--muted); font-size:13px;">การเล่าเรื่องด้วยข้อมูล (P)</span></td>
+              <td>การผสาน ข้อมูล + ภาพ + ลำดับเรื่องราว เพื่อแก้ปัญหาหรือเพิ่มมูลค่าให้สินค้าและบริการ</td>
+              <td>นำเสนอแผนปรับปรุงเมนูร้านสหกรณ์โรงเรียนเพื่อลดขนมค้างสต็อกและเพิ่มเมนูสุขภาพยอดนิยม</td>
+              <td>วาดลำดับ 3 ช่อง (ปัญหาสต็อกล้น → กราฟวิเคราะห์ความชอบ → เมนูใหม่ยอดพุ่ง) พร้อมคำไม่เกิน 5 คำ เช่น <em>“ข้อมูลเพิ่มมูลค่าร้าน”</em></td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มที่ 5: ผู้พิทักษ์ความจริง</strong><br><span style="color:var(--muted); font-size:13px;">จริยธรรมการสื่อสารข้อมูล (A)</span></td>
+              <td>การนำเสนอข้อมูลอย่างซื่อสัตย์ ไม่ตัดสเกลกราฟหลอกตา ไม่สรุปเกินจริง และปกปิดข้อมูลส่วนบุคคล</td>
+              <td>เปรียบเทียบป้ายโฆษณาที่ตัดแกนกราฟให้ดูดีกว่าคู่แข่งเกินจริง กับป้ายที่แสดงสัดส่วนเริ่มจากศูนย์อย่างโปร่งใส</td>
+              <td>วาดกราฟตัดแกนใส่เครื่องหมายกากบาทสีแดง คู่กับกราฟเริ่มที่ 0 ใส่เครื่องหมายถูกสีเขียวและแม่กุญแจปิดชื่อคน พร้อมคำ <em>“กราฟซื่อสัตย์ ไม่หลอกลวง”</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="checklist-grid">
+        <div class="teacher-box">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.3"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            เกณฑ์การตรวจให้ผ่านแบบเร็ว (Teacher Sign-off Checklist)
+          </h4>
+          <ul class="check-items">
+            <li>
+              <span class="check-box-icon">1</span>
+              <div><strong>ระยะที่ 1 (โครงคิด 5 นาทีแรก):</strong> ตีความแนวคิดหลักถูกต้องตามหัวข้อกลุ่ม และวางแผนลำดับภาพได้ตรงประเด็น <em>(ครูเซ็นผ่านจุดที่ 1)</em></div>
+            </li>
+            <li>
+              <span class="check-box-icon">2</span>
+              <div><strong>ระยะที่ 2 (ร่างภาพและนับคำ):</strong> ใช้ภาพ/สัญลักษณ์/กราฟสื่อสารเป็นหลัก นับคำภาษาไทยและอังกฤษรวมกันทั้งแผ่น <strong>ไม่เกิน 5 คำ</strong> (ไม่นับตัวเลขสเกลพื้นฐาน) <em>(ครูเซ็นผ่านจุดที่ 2)</em></div>
+            </li>
+            <li>
+              <span class="check-box-icon">3</span>
+              <div><strong>ระยะที่ 3 (เล่าเรื่องปากเปล่า):</strong> สมาชิกอธิบายเชื่อมโยงภาพเข้ากับการแก้ปัญหาหรือจริยธรรมข้อมูลได้ชัดเจนภายในเวลาที่กำหนด <em>(ครูเซ็นผ่านสมบูรณ์)</em></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="teacher-box">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            ข้อควรระวังสำหรับครูผู้สอน
+          </h4>
+          <ul class="feature-list" style="font-size: 14px;">
+            <li><strong>ตกลงกติกาการนับคำให้ชัดตั้งแต่ต้น:</strong> แจ้งนักเรียนว่าคำเชื่อมหรือหัวข้อบนกระดาษนับรวมในโควตา 5 คำทั้งหมด เพื่อกระตุ้นให้แปลงคำพูดเป็นไอคอน ลูกศร และขนาดสัดส่วนแทน</li>
+            <li><strong>ระวังการยึดติดความสวยงามทางศิลปะ:</strong> ย้ำว่าเน้น “ความชัดเจนของการสื่อสารความหมายเชิงข้อมูล” ไม่ใช่การประกวดวาดภาพระบายสี</li>
+            <li><strong>ตรวจสอบความเข้าใจเรื่องเชิงทำนาย:</strong> คอยชี้แนะกลุ่มที่ 2 ว่าการทำนายในวิทยาการข้อมูลต้องอ้างอิงจากรูปแบบข้อมูลเดิม ไม่ใช่การคาดเดาลอย ๆ แบบไร้หลักฐาน</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VERIFIED REFERENCES -->
+    <footer class="references-footer" aria-labelledby="sec-ref">
+      <div class="section-header" style="margin-bottom: 8px;">
+        <span class="section-num" style="background: var(--muted);">6</span>
+        <h2 class="section-title" id="sec-ref" style="font-size: 19px;">แหล่งข้อมูลอ้างอิงวิชาการ (สืบค้นและตรวจสอบได้จริง)</h2>
+      </div>
+      <ol class="ref-list">
+        <li>
+          <strong>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) — โครงการสอนออนไลน์ Project 14:</strong>
+          หนังสือเรียนรายวิชาพื้นฐานวิทยาศาสตร์และเทคโนโลยี เทคโนโลยี (วิทยาการคำนวณ) ชั้นมัธยมศึกษาปีที่ 5 (บทที่ 3 การวิเคราะห์ข้อมูล และบทที่ 4 การทำข้อมูลให้เป็นภาพ) —
+          <a href="https://proj14.ipst.ac.th/m4-6-cs/m5-cs/" target="_blank" rel="noopener">https://proj14.ipst.ac.th/m4-6-cs/m5-cs/</a>
+        </li>
+        <li>
+          <strong>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) — Project 14:</strong>
+          วีดิทัศน์ประกอบการสอน เรื่อง การวิเคราะห์ข้อมูล 1 และ 2 (การวิเคราะห์เชิงพรรณนาและการวิเคราะห์เชิงทำนาย วิทยาการคำนวณ ม.5) —
+          <a href="https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-008/" target="_blank" rel="noopener">https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-008/</a>
+        </li>
+        <li>
+          <strong>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) — Project 14:</strong>
+          วีดิทัศน์ประกอบการสอน เรื่อง การทำข้อมูลให้เป็นภาพ (บทที่ 4 วิทยาการคำนวณ ม.5) —
+          <a href="https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-010/" target="_blank" rel="noopener">https://proj14.ipst.ac.th/m4-6-cs/m5-cs/cs-m5b1-010/</a>
+        </li>
+        <li>
+          <strong>สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน) — OKMD Knowledge Portal:</strong>
+          บทความ “Data Storytelling ศาสตร์และศิลป์ของการเล่าเรื่องด้วยข้อมูล” —
+          <a href="https://knowledgeportal.okmd.or.th/article/692fbea17afd0" target="_blank" rel="noopener">https://knowledgeportal.okmd.or.th/article/692fbea17afd0</a>
+        </li>
+        <li>
+          <strong>สถาบันเทคโนโลยีไทย-ญี่ปุ่น (Thai-Nichi Institute of Technology — คณะบริหารธุรกิจ):</strong>
+          บทความวิชาการ “Data Storytelling คืออะไร? เปลี่ยนข้อมูลเป็นเรื่องเล่าธุรกิจ” —
+          <a href="https://www.tni.ac.th/ba/articles/454/detail" target="_blank" rel="noopener">https://www.tni.ac.th/ba/articles/454/detail</a>
+        </li>
+      </ol>
+    </footer>
+
+  </main>
+</body>
+</html>
